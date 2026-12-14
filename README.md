@@ -26,7 +26,7 @@ Then open <http://127.0.0.1:8000/>. `./scripts/serve.sh` generates pages from th
 1. On GitHub, open this repository’s **Settings → Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 3. Push to `main`. `.github/workflows/pages.yml` builds the site and deploys it. You can also run that workflow by hand from the Actions tab.
-4. The first deploy may ask you to approve the `github-pages` environment. Approve it once.
+4. The first deploy may ask you to approve the `github-pages` environment. Approve it once. If a deploy already failed because Pages was off, open **Actions → Deploy GitHub Pages** and run it again.
 5. The site is published at <https://finnmcsherry21.github.io/interface-hub/>. If the repository name or owner changes, update `site_url` in `mkdocs.yml`.
 
 Pull requests run `.github/workflows/ci.yml`, which is the same build without the deploy. A public repository can use Pages on the free plan; a private repository needs a plan that includes Pages.
