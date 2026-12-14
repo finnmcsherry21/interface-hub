@@ -1,0 +1,119 @@
+# Copy to standards/<group>/<id>/spec.yaml and replace every placeholder.
+# Submit this YAML file. Do not add a hand-written page; the build generates it.
+# Field names are snake_case. Measured values use {value, unit, source}.
+# Dimensional tolerances use tol: [min, max]. Cite a source for every number.
+# The first group is the directory name. See CONTRIBUTING.md.
+
+id: example_standard
+title: Example standard (replace me)
+version: "0.1.0"
+status: draft
+summary: Replace this one-line summary. Search results show it.
+components:
+  - component_a
+  - component_b
+interface_type: example_interface
+aliases:
+  - example standard
+  - replace me
+group:
+  - physical
+  - energy
+  - data_compute
+domain:
+  - mechanical
+  - electrical
+  - software_apis
+authors:
+  - name: Your name
+    agent: false
+agent_contributed: false
+reviewers: []
+example_placeholders: true
+overview: >
+  Say what the interface joins, who it is for, and what a reader must not
+  assume yet. Replace this paragraph.
+scope:
+  in_scope:
+    - "List the claims this spec actually makes."
+  out_of_scope:
+    - "List nearby topics you are not specifying."
+mechanical:
+  notes: >
+    Delete this section if the spec has no flange. Replace the numbers.
+    The worked example is standards/physical/uai/spec.yaml.
+  size_classes:
+    - id: S
+      bolt_circle:
+        value: 10
+        unit: mm
+        tol: [-0.1, 0.1]
+        source: src_replace_me
+      pilot_bore:
+        value: 4
+        unit: mm
+        tol: [-0.1, 0.1]
+        source: src_replace_me
+      output_flange:
+        value: 16
+        unit: mm
+        tol: [-0.1, 0.1]
+        source: src_replace_me
+      bolt_count:
+        value: 4
+        unit: count
+        source: src_replace_me
+      bolt_thread: M2
+electrical:
+  connector_name: replace me
+  pinout:
+    - pin: 1
+      signal: "+5V"
+      function: Replace this pin function.
+      voltage:
+        value: 5
+        unit: V
+        source: src_replace_me
+protocol:
+  primary_bus: EXAMPLE-BUS
+  fallback_bus: EXAMPLE-FALLBACK
+  fallback_notes: Delete this if there is no fallback. A real bus should add the wired_buses domain.
+  notes: Directions are a placeholder until a source says otherwise.
+  messages:
+    - id: "0x1"
+      name: ping
+      type: uint8
+      unit: flag
+      direction: command
+      source: src_replace_me
+  state_machine:
+    initial: idle
+    states:
+      - id: idle
+        description: Replace this state description.
+      - id: enabled
+        description: Replace this state description.
+    transitions:
+      - from_state: idle
+        to_state: enabled
+        event: enable_cmd
+reference_implementations: []
+conformance_tests:
+  - id: example_check
+    description: Replace this with a check a reviewer can run.
+    status: not_written
+talk_page: talk/example_standard.md
+sources:
+  - id: src_replace_me
+    url: https://example.invalid/replace-me
+    claim: all_numeric_claims
+    note: Example placeholder. Replace with a real datasheet, drawing, or standard before review.
+provenance:
+  agent: null
+  sig: null
+  created: "2026-12-14"
+  uncertainty: All numbers in this template are placeholders. Replace them and say what is still uncertain.
+changelog:
+  - version: "0.1.0"
+    date: "2026-12-14"
+    notes: Copied from the template. Replace this entry.

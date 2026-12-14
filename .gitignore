@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+site/
+.cache/
+
+# Written by scripts/build_registry.py. The YAML specs are the source of truth.
+docs/contributing.md
+docs/registry.md
+docs/standards/
+docs/talk/
+docs/api/

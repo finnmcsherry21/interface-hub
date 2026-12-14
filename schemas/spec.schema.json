@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/finnmcsherry21/interface-hub/blob/main/schemas/spec.schema.json",
+  "title": "Interface Hub standard",
+  "description": "Canonical spec.yaml for one interface standard. Field names are snake_case. Measured values are quantity objects with value, unit, and source. Dimensional tolerances are tol, an inclusive [min, max] deviation pair in the same unit as value. group is an array of the seven group ids. domain values are the snake_case domain ids from the taxonomy. components is exactly two snake_case ids, the two sides the interface joins. The human page and /api/<id>.json are generated from this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "version",
+    "status",
+    "summary",
+    "components",
+    "interface_type",
+    "aliases",
+    "group",
+    "domain",
+    "authors",
+    "agent_contributed",
+    "reviewers",
+    "overview",
+    "talk_page",
+    "sources",
+    "provenance",
+    "changelog"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Stable snake_case id. Not a version. Matches the directory name."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$",
+      "description": "Semantic version."
+    },
+    "status": {
+      "enum": ["draft", "review", "stable", "deprecated"],
+      "description": "draft, review (shown as in review), stable, or deprecated."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "One line. Shown on search results."
+    },
+    "components": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "description": "Exactly two snake_case ids: the two sides this interface joins."
+    },
+    "interface_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "aliases": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Names a person or agent might type, including informal ones."
+    },
+    "group": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Seven group ids. The first entry is the directory under standards/.",
+      "items": {
+        "enum": [
+          "physical",
+          "energy",
+          "fluid_thermal",
+          "signal_comms",
+          "data_compute",
+          "human_safety",
+          "environment_life"
+        ]
+      }
+    },
+    "domain": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Snake_case domain ids from the taxonomy. Each domain's group must appear in group.",
+      "items": {
+        "enum": [
+          "mechanical",
+          "structural",
+          "kinematic_motion",
+          "materials",
+          "manufacturing",
+          "electrical",
+          "power_distribution",
+          "electromechanical",
+          "hydraulic",
+          "pneumatic",
+          "vacuum",
+          "fuel_propellant",
+          "thermal",
+          "rf_wireless",
+          "optical_photonic",
+          "wired_buses",
+          "timing_sync",
+          "software_apis",
+          "data_formats",
+          "storage_memory",
+          "firmware_boot",
+          "security_crypto",
+          "hmi",
+          "ergonomics",
+          "functional_safety",
+          "emc_emi",
+          "environmental_sealing",
+          "vibration_shock",
+          "radiation_space",
+          "acoustic",
+          "chemical",
+          "biological_medical",
+          "standards_certification"
+        ]
+      }
+    },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "agent"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "agent": {
+            "type": "boolean",
+            "description": "True when this author is an AI agent."
+          }
+        }
+      }
+    },
+    "agent_contributed": {
+      "type": "boolean",
+      "description": "True when any author is an agent."
+    },
+    "reviewers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "human"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "human": {
+            "type": "boolean",
+            "description": "True only for a human reviewer. Required for status stable."
+          }
+        }
+      }
+    },
+    "example_placeholders": {
+      "type": "boolean",
+      "description": "True when numbers are invented examples. Allowed only while status is draft."
+    },
+    "overview": {"type": "string", "minLength": 1},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["in_scope", "out_of_scope"],
+      "properties": {
+        "in_scope": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "mechanical": {"$ref": "#/$defs/mechanical"},
+    "electrical": {"$ref": "#/$defs/electrical"},
+    "protocol": {"$ref": "#/$defs/protocol"},
+    "reference_implementations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "path", "status"],
+        "properties": {
+          "kind": {"enum": ["cad", "wiring_diagram", "driver", "other"]},
+          "path": {"type": "string", "minLength": 1},
+          "status": {"enum": ["placeholder", "present"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "conformance_tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "status"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "description": {"type": "string", "minLength": 1},
+          "status": {"enum": ["not_written", "failing", "passing"]}
+        }
+      }
+    },
+    "talk_page": {
+      "type": "string",
+      "pattern": "^talk/[a-z][a-z0-9_]*\\.md$"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source"}
+    },
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "changelog": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["version", "date", "notes"],
+        "properties": {
+          "version": {"type": "string", "minLength": 1},
+          "date": {"type": "string", "minLength": 1},
+          "notes": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "source"],
+      "properties": {
+        "value": {"type": "number"},
+        "unit": {"type": "string", "minLength": 1},
+        "tol": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "number"},
+          "description": "Inclusive [min, max] deviation pair in the same unit as value. Allowed range is value+min through value+max."
+        },
+        "source": {"type": "string", "minLength": 1}
+      }
+    },
+    "quantity_with_tol": {
+      "allOf": [
+        {"$ref": "#/$defs/quantity"},
+        {"required": ["tol"]}
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "url", "claim"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "url": {"type": "string", "minLength": 1},
+        "claim": {"type": "string", "minLength": 1},
+        "note": {"type": "string"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent", "sig", "created", "uncertainty"],
+      "properties": {
+        "agent": {"type": ["string", "null"]},
+        "sig": {
+          "type": ["string", "null"],
+          "description": "Reserved for an Ed25519 signature. Null until signing exists. Do not invent one."
+        },
+        "created": {"type": "string", "minLength": 1},
+        "uncertainty": {"type": "string", "minLength": 1}
+      }
+    },
+    "mechanical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["size_classes"],
+      "properties": {
+        "notes": {"type": "string"},
+        "size_classes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "bolt_circle",
+              "pilot_bore",
+              "output_flange",
+              "bolt_count",
+              "bolt_thread"
+            ],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[A-Za-z0-9]+$"},
+              "bolt_circle": {"$ref": "#/$defs/quantity_with_tol"},
+              "pilot_bore": {"$ref": "#/$defs/quantity_with_tol"},
+              "output_flange": {"$ref": "#/$defs/quantity_with_tol"},
+              "bolt_count": {"$ref": "#/$defs/quantity"},
+              "bolt_thread": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "electrical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pinout"],
+      "properties": {
+        "connector_name": {"type": "string"},
+        "pinout": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["pin", "signal", "function"],
+            "properties": {
+              "pin": {"type": "integer", "minimum": 1},
+              "signal": {"type": "string", "minLength": 1},
+              "function": {"type": "string", "minLength": 1},
+              "voltage": {"$ref": "#/$defs/quantity"}
+            }
+          }
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary_bus", "messages", "state_machine"],
+      "properties": {
+        "primary_bus": {"type": "string", "minLength": 1},
+        "fallback_bus": {"type": "string"},
+        "fallback_notes": {"type": "string"},
+        "notes": {"type": "string"},
+        "messages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "type", "unit", "direction", "source"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+              "type": {
+                "enum": ["float32", "int32", "uint8", "uint32", "bool", "bytes"]
+              },
+              "unit": {"type": "string", "minLength": 1},
+              "direction": {"enum": ["command", "telemetry", "both"]},
+              "source": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "state_machine": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["initial", "states", "transitions"],
+          "properties": {
+            "initial": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+            "states": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "description"],
+                "properties": {
+                  "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                  "description": {"type": "string", "minLength": 1}
+                }
+              }
+            },
+            "transitions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["from_state", "to_state", "event"],
+                "properties": {
+                  "from_state": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                  "to_state": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                  "event": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

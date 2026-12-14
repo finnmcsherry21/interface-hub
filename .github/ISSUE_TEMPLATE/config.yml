@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Review workflow
+    url: https://github.com/finnmcsherry21/interface-hub/blob/main/docs/review.md
+    about: How draft, review, stable, and deprecated work.

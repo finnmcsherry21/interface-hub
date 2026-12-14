@@ -1,0 +1,57 @@
+.hub-search {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 0.9rem 0.85rem;
+  border: 1px solid var(--md-default-fg-color--lightest, #ddd);
+  border-radius: 0.4rem;
+  background: var(--md-code-bg-color, rgba(0, 0, 0, 0.03));
+}
+
+.hub-search label {
+  display: block;
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+}
+
+.hub-search input[type="search"] {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: var(--md-default-fg-color, #222);
+  background: var(--md-default-bg-color, #fff);
+  border: 1px solid var(--md-default-fg-color--lighter, #bbb);
+  border-radius: 0.3rem;
+}
+
+.hub-search-note,
+.hub-empty,
+.hub-todo,
+.hub-summary {
+  margin: 0.4rem 0 0;
+  font-size: 0.84rem;
+}
+
+.hub-search-note,
+.hub-status,
+.hub-todo {
+  color: var(--md-default-fg-color--light, #555);
+}
+
+.hub-result {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--md-default-fg-color--lightest, #ddd);
+}
+
+.hub-result .hub-page {
+  font-weight: 650;
+}
+
+.hub-api {
+  font-family: var(--md-code-font, ui-monospace, monospace);
+  font-size: 0.85rem;
+}
+
+.md-typeset .hub-search p {
+  margin: 0.4rem 0 0;
+}

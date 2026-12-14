@@ -1,0 +1,5 @@
+# Placeholder owners. GitHub uses this when the repository enables code owners.
+# A spec is not marked stable until a human reviewer, other than the author, signs off.
+# Agents do not approve their own pull requests.
+
+* @finnmcsherry21

@@ -1,0 +1,291 @@
+id: uai
+title: Universal Actuator Interface (UAI)
+version: "0.1.0"
+status: draft
+summary: Placeholder draft of a shared rotary-actuator flange, a six-pin power and CAN connector, and a small command state machine.
+components:
+  - rotary_actuator
+  - motion_controller
+interface_type: actuator_mount_and_bus
+aliases:
+  - UAI
+  - uai
+  - universal actuator interface
+  - universal actuator
+  - actuator interface
+  - CAN-FD actuator
+  - RS-485 actuator
+  - actuator flange
+group:
+  - physical
+  - energy
+  - signal_comms
+  - data_compute
+  - human_safety
+domain:
+  - mechanical
+  - electrical
+  - electromechanical
+  - wired_buses
+  - software_apis
+  - functional_safety
+authors:
+  - name: Interface Hub scaffold
+    agent: false
+agent_contributed: false
+reviewers: []
+example_placeholders: true
+overview: >
+  The Universal Actuator Interface (UAI) is the worked example in this
+  registry. It sketches how a rotary actuator bolts to a joint and how a
+  motion controller powers it, commands it, and stops it. Nothing here is a
+  manufactured interface. The architecture note shows a shorter sketch of the
+  same id; this file is the one that validates against the schema.
+scope:
+  in_scope:
+    - "Flange geometry for size classes S, M, and L: bolt circle, pilot bore, and output flange."
+    - "A six-pin connector for supply, CAN, an E-stop loop, and shield."
+    - "CAN-FD as the primary bus, with RS-485 named as the fallback."
+    - "Messages for position, velocity, torque, temperature, fault, and E-stop."
+    - "A state machine with idle, enabled, fault, and estop."
+  out_of_scope:
+    - "Internal motor, encoder, or gearbox design."
+    - "Application motion planning."
+    - "Housing material, cable jacket, and connector brand."
+    - "Runnable conformance tests. This draft only names them."
+mechanical:
+  notes: >
+    The output flange is the actuator face that bolts to the driven link.
+    The pilot bore centers that joint. Size classes S, M, and L are labels
+    for this example, not a catalog.
+  size_classes:
+    - id: S
+      bolt_circle:
+        value: 25
+        unit: mm
+        tol: [-0.05, 0.05]
+        source: src_example_placeholder
+      pilot_bore:
+        value: 8
+        unit: mm
+        tol: [-0.02, 0.02]
+        source: src_example_placeholder
+      output_flange:
+        value: 32
+        unit: mm
+        tol: [-0.1, 0.1]
+        source: src_example_placeholder
+      bolt_count:
+        value: 4
+        unit: count
+        source: src_example_placeholder
+      bolt_thread: M3
+    - id: M
+      bolt_circle:
+        value: 40
+        unit: mm
+        tol: [-0.05, 0.05]
+        source: src_example_placeholder
+      pilot_bore:
+        value: 12
+        unit: mm
+        tol: [-0.02, 0.02]
+        source: src_example_placeholder
+      output_flange:
+        value: 50
+        unit: mm
+        tol: [-0.1, 0.1]
+        source: src_example_placeholder
+      bolt_count:
+        value: 4
+        unit: count
+        source: src_example_placeholder
+      bolt_thread: M4
+    - id: L
+      bolt_circle:
+        value: 70
+        unit: mm
+        tol: [-0.08, 0.08]
+        source: src_example_placeholder
+      pilot_bore:
+        value: 20
+        unit: mm
+        tol: [-0.03, 0.03]
+        source: src_example_placeholder
+      output_flange:
+        value: 86
+        unit: mm
+        tol: [-0.15, 0.15]
+        source: src_example_placeholder
+      bolt_count:
+        value: 6
+        unit: count
+        source: src_example_placeholder
+      bolt_thread: M5
+electrical:
+  connector_name: UAI-6 placeholder
+  pinout:
+    - pin: 1
+      signal: "+24V"
+      function: Actuator supply.
+      voltage:
+        value: 24
+        unit: V
+        source: src_example_placeholder
+    - pin: 2
+      signal: GND
+      function: Supply return.
+      voltage:
+        value: 0
+        unit: V
+        source: src_example_placeholder
+    - pin: 3
+      signal: CAN-H
+      function: CAN high. Also the placeholder RS-485 A lead when fallback is selected.
+    - pin: 4
+      signal: CAN-L
+      function: CAN low. Also the placeholder RS-485 B lead when fallback is selected.
+    - pin: 5
+      signal: E-stop loop
+      function: Series E-stop loop. Opening it must drop torque.
+    - pin: 6
+      signal: Shield
+      function: Connector shell and cable shield.
+protocol:
+  primary_bus: CAN-FD
+  fallback_bus: RS-485
+  fallback_notes: >
+    RS-485 is the named fallback when CAN-FD is not available. This draft
+    does not define the fallback frame layout. The pin notes above are
+    placeholders for how the differential pair is reused.
+  notes: >
+    Directions are a placeholder split between command and telemetry.
+    A reviewed spec may mark several messages as both.
+  messages:
+    - id: "0x101"
+      name: position
+      type: float32
+      unit: rad
+      direction: telemetry
+      source: src_example_placeholder
+    - id: "0x102"
+      name: velocity
+      type: float32
+      unit: rad/s
+      direction: telemetry
+      source: src_example_placeholder
+    - id: "0x103"
+      name: torque
+      type: float32
+      unit: Nm
+      direction: command
+      source: src_example_placeholder
+    - id: "0x104"
+      name: temperature
+      type: float32
+      unit: degC
+      direction: telemetry
+      source: src_example_placeholder
+    - id: "0x105"
+      name: fault
+      type: uint32
+      unit: bitfield
+      direction: telemetry
+      source: src_example_placeholder
+    - id: "0x106"
+      name: estop
+      type: uint8
+      unit: flag
+      direction: command
+      source: src_example_placeholder
+  state_machine:
+    initial: idle
+    states:
+      - id: idle
+        description: Powered, holding no torque, waiting for enable.
+      - id: enabled
+        description: Accepts torque commands and publishes telemetry.
+      - id: fault
+        description: Torque off. The fault bitfield stays latched until reset.
+      - id: estop
+        description: >
+          E-stop loop open. Motion stays inhibited. Reset is ignored until
+          the loop is closed again. This draft does not model that guard as
+          its own state.
+    transitions:
+      - from_state: idle
+        to_state: enabled
+        event: enable_cmd
+      - from_state: enabled
+        to_state: idle
+        event: disable_cmd
+      - from_state: enabled
+        to_state: fault
+        event: fault_latched
+      - from_state: idle
+        to_state: fault
+        event: fault_latched
+      - from_state: idle
+        to_state: estop
+        event: estop_opened
+      - from_state: enabled
+        to_state: estop
+        event: estop_opened
+      - from_state: fault
+        to_state: estop
+        event: estop_opened
+      - from_state: fault
+        to_state: idle
+        event: reset
+      - from_state: estop
+        to_state: idle
+        event: reset
+reference_implementations:
+  - kind: cad
+    path: reference-implementations/uai/cad/README.md
+    status: placeholder
+    note: No CAD model is checked in.
+  - kind: wiring_diagram
+    path: reference-implementations/uai/wiring/README.md
+    status: placeholder
+    note: No wiring diagram is checked in.
+  - kind: driver
+    path: reference-implementations/uai/driver/README.md
+    status: placeholder
+    note: No driver code is checked in.
+conformance_tests:
+  - id: bolt_circle_within_tolerance
+    description: The measured bolt circle for the claimed size class falls inside value plus the deviation pair.
+    status: not_written
+  - id: pilot_bore_within_tolerance
+    description: The measured pilot bore falls inside its deviation pair.
+    status: not_written
+  - id: output_flange_within_tolerance
+    description: The measured output flange diameter falls inside its deviation pair.
+    status: not_written
+  - id: pinout_matches_table
+    description: Each pin presents the signal named in the pinout table.
+    status: not_written
+  - id: estop_inhibits_motion
+    description: Opening the E-stop loop forces the estop state and holds torque off.
+    status: not_written
+  - id: message_ids_match
+    description: Position, velocity, torque, temperature, fault, and E-stop use the ids, types, and units in the message table.
+    status: not_written
+talk_page: talk/uai.md
+sources:
+  - id: src_example_placeholder
+    url: https://example.invalid/uai-placeholder
+    claim: all_numeric_claims
+    note: Example placeholder pending review. Not a measurement, drawing, or datasheet.
+provenance:
+  agent: null
+  sig: null
+  created: "2026-12-14"
+  uncertainty: >
+    All numbers in this standard are example placeholders pending review.
+    Do not manufacture, wire, or ship hardware from this draft.
+changelog:
+  - version: "0.1.0"
+    date: "2026-12-14"
+    notes: Initial example draft. Every number is a placeholder pending review.

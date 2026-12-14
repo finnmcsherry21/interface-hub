@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <script>window.HUB_BASE_URL = {{ base_url | tojson }};</script>
+{% endblock %}
+
+{% block content %}
+  {% set root = base_url if base_url else "." %}
+  <form id="hub-search" class="hub-search" role="search">
+    <label for="hub-q">Search standards</label>
+    <input id="hub-q" name="q" type="search" placeholder="Try UAI, rotary actuator, or CAN-FD" autocomplete="off" enterkeyhint="search" aria-controls="hub-results">
+    <p class="hub-search-note">
+      Starter matcher: alias and keyword matches on registry fields.
+      Not implemented:
+      <a href="{{ root }}/stubs/llm-query-parser/">LLM query parser</a>,
+      <a href="{{ root }}/stubs/vector-fallback/">vector fallback</a>,
+      <a href="{{ root }}/stubs/api-search/">/api/search</a>,
+      <a href="{{ root }}/stubs/mcp-search_specs/">MCP search_specs</a>.
+    </p>
+    <noscript><p>Search results need JavaScript. The registry is still at <code>api/index.json</code>.</p></noscript>
+    <div id="hub-results" role="region" aria-live="polite"></div>
+  </form>
+  {{ super() }}
+{% endblock %}

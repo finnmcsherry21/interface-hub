@@ -1,0 +1,58 @@
+site_name: Interface Hub
+site_description: An open registry of shared hardware and software interface standards.
+site_url: https://finnmcsherry21.github.io/interface-hub/
+repo_url: https://github.com/finnmcsherry21/interface-hub
+repo_name: finnmcsherry21/interface-hub
+edit_uri: ""
+docs_dir: docs
+not_in_nav: |
+  talk/README.md
+copyright: Spec content is CC BY 4.0. Code is MIT.
+
+# registry.md, contributing.md, standards/, and talk/ are generated
+# by scripts/build_registry.py before this file is built.
+nav:
+  - Home: index.md
+  - Registry: registry.md
+  - Example standard: standards/uai.md
+  - Contributing: contributing.md
+  - Review:
+      - Workflow: review.md
+      - UAI talk: talk/uai.md
+  - Search:
+      - How search works: search.md
+      - LLM query parser: stubs/llm-query-parser.md
+      - Vector fallback: stubs/vector-fallback.md
+      - API search: stubs/api-search.md
+      - MCP search_specs: stubs/mcp-search_specs.md
+  - Agent architecture: agent-architecture.md
+
+theme:
+  name: material
+  custom_dir: overrides
+  font: false
+  palette:
+    primary: indigo
+    accent: indigo
+  features:
+    - navigation.expand
+    - content.code.copy
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - javascripts/hub-match.js
+  - javascripts/hub-search.js
+
+validation:
+  links:
+    absolute_links: ignore
+    unrecognized_links: ignore
